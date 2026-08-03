@@ -23,6 +23,19 @@ sys_getpid(void)
 }
 
 uint64
+sys_getppid(void)
+{
+  struct proc *p = myproc();
+  
+  acquire(&p->lock);
+  struct proc *parent;
+  parent = p->parent;
+  release(&p->lock);
+
+  return parent->pid;
+}
+
+uint64
 sys_fork(void)
 {
   return kfork();

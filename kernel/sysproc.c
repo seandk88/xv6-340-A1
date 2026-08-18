@@ -5,6 +5,7 @@
 #include "memlayout.h"
 #include "spinlock.h"
 #include "proc.h"
+#include "pstat.h"
 #include "vm.h"
 
 uint64
@@ -60,8 +61,10 @@ sys_setpri(void)
 uint64
 sys_getpinfo(void)
 {
+  // struct proc *p = myproc();
+  // struct pstat *ps;
 
-  return 1;
+  return 0;
 }
 
 uint64

@@ -6,9 +6,11 @@
 int
 main(int argc, char *argv[])
 {
-  int pri = setpri(1);
-
+  int pri = setpri(2);
   printf("%d", pri);
+
+//   getpinfo();
+
   exit(0);
 }
 

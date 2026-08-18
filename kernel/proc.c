@@ -124,7 +124,7 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
-  p->priority = 10;
+  p->priority = 1;
   p->runnable_ticks = 0;
   p->sleeping_ticks = 0;
 
@@ -518,10 +518,11 @@ priority_scheduler2(void)
 }
 
 __attribute__((noreturn)) void
-default_scheduler(void)
+priority_scheduler_a1(void)
 {
   struct proc *p;
   struct cpu *c = mycpu();
+  int best_priority = -1;
 
   c->proc = 0;
   for (;;) {
@@ -533,10 +534,20 @@ default_scheduler(void)
     intr_on();
     intr_off();
 
+    best_priority = -1;
+
+    for (p = proc; p < &proc[NPROC]; p++) {
+      acquire(&p->lock);
+      if (p->state == RUNNABLE && p->priority > best_priority) {
+        best_priority = p->priority;
+      }
+      release(&p->lock);
+    }
+
     int found = 0;
     for (p = proc; p < &proc[NPROC]; p++) {
       acquire(&p->lock);
-      if (p->state == RUNNABLE) {
+      if (p->state == RUNNABLE && p->priority == best_priority) {
         // Switch to chosen process. It is the process' job
         // to release its lock and then reacquire it
         // before jumping back to us.
@@ -570,9 +581,9 @@ default_scheduler(void)
 void
 scheduler(void)
 {
-  //default_scheduler();
+  priority_scheduler_a1();
   //priority_scheduler();
-  priority_scheduler2();
+  //priority_scheduler2();
 }
 
 // Switch to scheduler.  Must hold only p->lock

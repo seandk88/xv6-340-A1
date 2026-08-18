@@ -36,6 +36,35 @@ sys_getppid(void)
 }
 
 uint64
+sys_setpri(void)
+{
+  int pri;
+  argint(0, &pri);
+  if (pri < 1 || pri > 2) {
+    return -1;
+  }
+
+  struct proc *p = myproc();
+  
+  acquire(&p->lock);
+  p->priority = pri;
+  release(&p->lock);
+
+  if (p->priority != pri) {
+    return -1;
+  }
+
+  return p->priority;
+}
+
+uint64
+sys_getpinfo(void)
+{
+
+  return 1;
+}
+
+uint64
 sys_fork(void)
 {
   return kfork();

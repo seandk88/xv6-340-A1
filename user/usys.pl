@@ -40,6 +40,8 @@ entry("chdir");
 entry("dup");
 entry("getpid");
 entry("getppid");
+entry("getpinfo");
+entry("setpri");
 entry("sbrk");
 entry("pause");
 entry("uptime");

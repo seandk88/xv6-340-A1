@@ -42,19 +42,19 @@ main(int argc, char *argv[])
       	};
     	exit(0);
   		} 
-			else {
-				wait(0);
-				char buf_1[4];
-				char buf_2[4];
-				read(pipe_1[0], buf_1, 4);
-				read(pipe_2[0], buf_2, 4);
+		else {
+			wait(0);
+			char buf_1[4];
+			char buf_2[4];
+			read(pipe_1[0], buf_1, 4);
+			read(pipe_2[0], buf_2, 4);
 
-				if (strcmp(buf_1, "ACK\n") == 0 && (strcmp(buf_2, "ACK\n")) == 0){
-						exit(0);
-				}
-				else {
-					printf("Something went wrong");
-				}
+			if (strcmp(buf_1, "ACK\n") == 0 && (strcmp(buf_2, "ACK\n")) == 0){
+					exit(0);
+			}
+			else {
+				printf("Something went wrong");
+			}
   		}
 
 		}

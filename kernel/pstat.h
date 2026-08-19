@@ -1,16 +1,16 @@
-// Per-process state
+// Per-process stats
 struct pstat {
-  struct spinlock lock;
 
   // p->lock must be held when using these:
-  enum procstate state; // Process state
-  void *chan;           // If non-zero, sleeping on chan
   int killed;           // If non-zero, have been killed
   int pid;              // Process ID
 
   // UOA
   int priority;
-  uint runnable_ticks_p1;
-  uint runnable_ticks_p2;
+  uint p1_ticks;
+  uint p2_ticks;
+  uint runnable_ticks;
   uint sleeping_ticks;
+  // 1 for not used
+  uint unused;
 };

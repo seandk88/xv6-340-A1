@@ -82,6 +82,12 @@ usertrap(void)
 
   // give up the CPU if this is a timer interrupt.
   if(which_dev == 2) {
+    struct proc *p = myproc();
+    if (p->priority == 1){
+      p->p1_ticks++;
+    } else{
+      p->p2_ticks++;
+    }
     update_process_times();
     yield();
   }
@@ -155,6 +161,12 @@ kerneltrap()
 
   // give up the CPU if this is a timer interrupt.
   if(which_dev == 2 && myproc() != 0) {
+    struct proc *p = myproc();
+    if (p->priority == 1){
+      p->p1_ticks++;
+    } else{
+      p->p2_ticks++;
+    }
     update_process_times();
     yield();
   }

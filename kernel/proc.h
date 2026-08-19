@@ -109,4 +109,6 @@ struct proc {
   int priority;
   uint runnable_ticks;
   uint sleeping_ticks;
+  uint p1_ticks;
+  uint p2_ticks;
 };

@@ -49,6 +49,11 @@ main(int argc, char *argv[])
 			read(pipe_1[0], buf_1, 4);
 			read(pipe_2[0], buf_2, 4);
 
+			close(pipe_1[0]);
+			close(pipe_1[1]);
+			close(pipe_2[0]);
+			close(pipe_2[1]);
+
 			if (strcmp(buf_1, "ACK\n") == 0 && (strcmp(buf_2, "ACK\n")) == 0){
 					exit(0);
 			}

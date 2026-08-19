@@ -92,6 +92,7 @@ int             killed(struct proc*);
 void            setkilled(struct proc*);
 struct cpu*     mycpu(void);
 struct proc*    myproc();
+struct proc*    findproc(int pid);
 void            procinit(void);
 void            scheduler(void) __attribute__((noreturn));
 void            sched(void);

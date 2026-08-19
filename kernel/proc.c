@@ -89,6 +89,12 @@ myproc(void)
   return p;
 }
 
+struct proc*
+findproc(int idx)
+{
+  return &proc[idx];
+}
+
 int
 allocpid()
 {
@@ -536,6 +542,7 @@ priority_scheduler_a1(void)
 
     best_priority = -1;
 
+    // find highest priority
     for (p = proc; p < &proc[NPROC]; p++) {
       acquire(&p->lock);
       if (p->state == RUNNABLE && p->priority > best_priority) {
@@ -545,6 +552,7 @@ priority_scheduler_a1(void)
     }
 
     int found = 0;
+    // this for loop provides the round robin
     for (p = proc; p < &proc[NPROC]; p++) {
       acquire(&p->lock);
       if (p->state == RUNNABLE && p->priority == best_priority) {
@@ -583,7 +591,7 @@ scheduler(void)
 {
   priority_scheduler_a1();
   //priority_scheduler();
-  //priority_scheduler2();
+  // priority_scheduler2();
 }
 
 // Switch to scheduler.  Must hold only p->lock

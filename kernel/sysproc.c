@@ -46,6 +46,7 @@ sys_setpri(void)
   }
 
   struct proc *p = myproc();
+
   
   acquire(&p->lock);
   p->priority = pri;
@@ -55,14 +56,50 @@ sys_setpri(void)
     return -1;
   }
 
-  return p->priority;
+  return 0;
 }
 
 uint64
 sys_getpinfo(void)
 {
-  // struct proc *p = myproc();
-  // struct pstat *ps;
+  struct pstat ps;
+
+  uint64 us_add;
+  argaddr(0, &us_add);
+  uint64 pid;
+  argaddr(1, &pid);
+
+  int idx = (int)pid;
+
+  if (idx < 0 || idx >= NPROC)
+    return -1;
+
+  struct proc *p = findproc(idx);
+  struct proc *caller = myproc();
+
+  acquire(&p->lock);
+  if (p->state == UNUSED) {
+    ps.unused = 1;
+    release(&p->lock);
+    if (copyout(caller->pagetable, us_add, (char*)&ps, sizeof(ps)) < 0) {
+      return -1;
+    };
+    return 0;
+  }
+
+  ps.pid = p->pid;
+  ps.killed = p->killed;
+  ps.priority = p->priority;
+  ps.p1_ticks = p->p1_ticks;
+  ps.p2_ticks = p->p2_ticks;
+  ps.runnable_ticks = p->runnable_ticks;
+  ps.sleeping_ticks = p->sleeping_ticks;
+  
+  release(&p->lock);
+
+  if (copyout(caller->pagetable, us_add, (char*)&ps, sizeof(ps)) < 0) {
+    return -1;
+  };
 
   return 0;
 }
